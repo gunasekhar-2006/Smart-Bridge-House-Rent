@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-light text-brand-dark font-sans antialiased selection:bg-brand-accent selection:text-white;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-gray-300 rounded-full hover:bg-brand-gray-400 transition-colors;
+}
+
+/* Flat White utility (replacing glass) */
+.glass {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+/* Flat UI Buttons */
+.btn-primary {
+  @apply bg-brand-accent hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-lg shadow-sm transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-brand-gray-100 text-brand-gray-800 border border-brand-gray-200 font-medium px-5 py-2.5 rounded-lg shadow-sm transition-colors;
+}
+
+.btn-success {
+  @apply bg-brand-success hover:bg-emerald-600 text-white font-medium px-5 py-2.5 rounded-lg shadow-sm transition-colors;
+}
