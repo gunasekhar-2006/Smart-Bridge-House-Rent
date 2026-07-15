@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import api from '../services/api';
+import api, { getImageUrl } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import ConfirmDialog from '../components/ConfirmDialog';
 import {
@@ -265,12 +265,7 @@ const OwnerDashboard = () => {
             ) : (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {properties.map((house) => {
-                  const mainImage =
-                    house.images && house.images.length > 0
-                      ? house.images[0].startsWith('http')
-                        ? house.images[0]
-                        : `http://localhost:5000${house.images[0]}`
-                      : 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=600&auto=format&fit=crop';
+                  const mainImage = getImageUrl(house.images && house.images[0]);
 
                   return (
                     <div

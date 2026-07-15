@@ -144,7 +144,7 @@ npm run dev
 
 ### Step 3: Compile and Launch React Client
 ```bash
-cd ../client
+cd client
 npm install
 cp .env.example .env
 npm run dev

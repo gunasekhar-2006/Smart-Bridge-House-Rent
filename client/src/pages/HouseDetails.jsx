@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import api from '../services/api';
+import api, { getImageUrl } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import ConfirmDialog from '../components/ConfirmDialog';
 import {
@@ -206,12 +206,7 @@ const HouseDetails = () => {
     );
   }
 
-  const mainImage =
-    house.images && house.images.length > 0
-      ? house.images[0].startsWith('http')
-        ? house.images[0]
-        : `http://localhost:5000${house.images[0]}`
-      : 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=800&auto=format&fit=crop';
+  const mainImage = getImageUrl(house.images && house.images[0]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
@@ -280,7 +275,7 @@ const HouseDetails = () => {
             {house.images && house.images.length > 1 && (
               <div className="grid grid-cols-4 gap-2 p-3 border-t border-brand-gray-100 bg-brand-gray-50">
                 {house.images.slice(1, 5).map((img, index) => {
-                  const subImage = img.startsWith('http') ? img : `http://localhost:5000${img}`;
+                  const subImage = getImageUrl(img);
                   return (
                     <div key={index} className="h-20 overflow-hidden rounded-lg bg-white border border-brand-gray-200">
                       <img
@@ -456,12 +451,7 @@ const HouseDetails = () => {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {similarProps.map((p) => {
-              const similarImage =
-                p.images && p.images.length > 0
-                  ? p.images[0].startsWith('http')
-                    ? p.images[0]
-                    : `http://localhost:5000${p.images[0]}`
-                  : 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=600&auto=format&fit=crop';
+              const similarImage = getImageUrl(p.images && p.images[0]);
 
               return (
                 <Link

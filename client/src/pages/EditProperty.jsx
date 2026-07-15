@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import api from '../services/api';
+import api, { getImageUrl } from '../services/api';
 import { HiPencilAlt, HiArrowLeft, HiPhotograph } from 'react-icons/hi';
 
 const EditProperty = () => {
@@ -392,7 +392,7 @@ const EditProperty = () => {
                   <span className="text-xs font-bold text-brand-gray-400 block mb-2">Current listing photo:</span>
                   <div className="flex gap-3 flex-wrap">
                     {existingImages.map((img, index) => {
-                      const imgUrl = img.startsWith('http') ? img : `http://localhost:5000${img}`;
+                      const imgUrl = getImageUrl(img);
                       return (
                         <div key={index} className="h-20 w-24 rounded-lg overflow-hidden border border-brand-gray-200 shadow-sm">
                           <img src={imgUrl} alt={`existing-${index}`} className="h-full w-full object-cover" />

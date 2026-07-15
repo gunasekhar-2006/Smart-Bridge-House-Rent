@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import api from '../services/api';
+import api, { getImageUrl } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { HiLocationMarker, HiOutlineHome, HiHeart, HiClipboardList, HiUser } from 'react-icons/hi';
 
@@ -198,11 +198,7 @@ const TenantDashboard = () => {
                 {favorites.map((fav) => {
                   const house = fav.house;
                   if (!house) return null;
-                  const mainImage = house.images && house.images.length > 0
-                    ? house.images[0].startsWith('http')
-                      ? house.images[0]
-                      : `http://localhost:5000${house.images[0]}`
-                    : 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=400&auto=format&fit=crop';
+                  const mainImage = getImageUrl(house.images && house.images[0]);
 
                   return (
                     <div key={fav._id} className="border border-brand-gray-200 rounded-lg overflow-hidden flex flex-col justify-between">

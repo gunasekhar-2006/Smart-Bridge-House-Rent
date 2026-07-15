@@ -4,6 +4,7 @@ const User = require('./models/User');
 const House = require('./models/House');
 const Booking = require('./models/Booking');
 const Favorite = require('./models/Favorite');
+const Review = require('./models/Review');
 
 dotenv.config();
 
@@ -42,6 +43,10 @@ const reviewComments = [
 const seedDB = async () => {
   try {
     console.log('Connecting to MongoDB Atlas for seeding...');
+    if (!process.env.MONGODB_URI) {
+      console.error('❌ Error: MONGODB_URI is not defined in environment variables. Seeding aborted.');
+      process.exit(1);
+    }
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected! Cleaning up existing database collections...');
 
@@ -49,6 +54,7 @@ const seedDB = async () => {
     await House.deleteMany({});
     await Booking.deleteMany({});
     await Favorite.deleteMany({});
+    await Review.deleteMany({});
 
     console.log('Wiped database. Seeding Users (5 Owners, 15 Tenants)...');
 
@@ -145,6 +151,8 @@ const seedDB = async () => {
         availability: i % 5 !== 0, // 80% available
         images: imagesList,
         owner: owner._id,
+        area: `${1000 + (i % 5) * 250} sqft`,
+        amenities: 'Power Backup, Water Supply, 24/7 Security, Parking',
       });
       properties.push(house);
     }
@@ -185,6 +193,27 @@ const seedDB = async () => {
         await Favorite.create({
           tenant: tenant._id,
           house: house._id,
+        });
+      } catch (err) {
+        // Skip duplicate combination catches
+      }
+    }
+
+    console.log('Seeded Favorites & Wishlists. Seeding Reviews...');
+
+    // 6. Create sample Reviews
+    for (let i = 0; i < 15; i++) {
+      const tenant = tenants[i % tenants.length];
+      const house = properties[(i * 2 + 1) % properties.length];
+      const rating = (i % 3) + 3; // 3 to 5 stars
+      const comment = reviewComments[i % reviewComments.length];
+
+      try {
+        await Review.create({
+          tenant: tenant._id,
+          house: house._id,
+          rating,
+          comment,
         });
       } catch (err) {
         // Skip duplicate combination catches

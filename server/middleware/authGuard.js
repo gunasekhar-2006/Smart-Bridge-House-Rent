@@ -24,17 +24,17 @@ const protect = async (req, res, next) => {
         return next(new Error('Not authorized, user not found'));
       }
 
-      next();
+      return next();
     } catch (error) {
       console.error(error);
       res.status(401);
-      next(new Error('Not authorized, token failed'));
+      return next(new Error('Not authorized, token failed'));
     }
   }
 
   if (!token) {
     res.status(401);
-    next(new Error('Not authorized, no token provided'));
+    return next(new Error('Not authorized, no token provided'));
   }
 };
 

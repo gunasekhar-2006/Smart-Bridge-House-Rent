@@ -48,4 +48,12 @@ api.interceptors.response.use(
   }
 );
 
+export const getImageUrl = (img) => {
+  if (!img) return 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=800&auto=format&fit=crop';
+  if (img.startsWith('http')) return img;
+  const base = API_URL.replace(/\/api\/?$/, '');
+  const cleanImg = img.startsWith('/') ? img : `/${img}`;
+  return `${base}${cleanImg}`;
+};
+
 export default api;
