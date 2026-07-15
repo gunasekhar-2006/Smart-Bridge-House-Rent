@@ -373,10 +373,10 @@ Includes:
 
 | Name | Role |
 |------|------|
-| **Guna Sekhar** | Backend Development, API Integration, Project Lead |
-| **Ganesh** | Frontend Development |
-| **Venkatesh** | Database Design & MongoDB |
-| **Vamsi** | Project Architecture & Support |
+| **Rokkam Guna Sekhar** | Backend Development, API Integration, Project Lead |
+| **Korukuppala Ganesh Nooka Raju** | Frontend Development |
+| **Paruchuri Venkatesh** | Database Design & MongoDB |
+| **Thota Shanmukh Raghu Vamsi** | Project Architecture & Support |
 
 ---
 
