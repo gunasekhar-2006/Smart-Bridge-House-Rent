@@ -87,14 +87,71 @@ The application provides separate dashboards for owners and tenants, role-based 
 HouseHunt/
 │
 ├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   │   ├── AddProperty.jsx
+│   │   │   ├── Bookings.jsx
+│   │   │   ├── EditProperty.jsx
+│   │   │   ├── Favorites.jsx
+│   │   │   ├── Home.jsx
+│   │   │   ├── HouseDetails.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── OwnerDashboard.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── TenantDashboard.jsx
+│   │   │   ├── Unauthorized.jsx
+│   │   │   └── NotFound.jsx
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   └── postcss.config.js
 │
 ├── server/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── bookingController.js
+│   │   ├── favoriteController.js
+│   │   ├── propertyController.js
+│   │   └── reviewController.js
+│   ├── middleware/
+│   │   ├── authGuard.js
+│   │   ├── errorHandler.js
+│   │   ├── upload.js
+│   │   └── validators.js
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── House.js
+│   │   ├── Booking.js
+│   │   ├── Favorite.js
+│   │   └── Review.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── bookingRoutes.js
+│   │   ├── favoriteRoutes.js
+│   │   ├── propertyRoutes.js
+│   │   └── reviewRoutes.js
+│   ├── uploads/
+│   ├── utils/
+│   │   └── generateToken.js
+│   ├── .env.example
+│   ├── package.json
+│   ├── seed.js
+│   └── server.js
 │
 ├── docs/
-│   ├── Project_Report.pdf
-│   ├── Architecture_Diagram.png
-│   ├── API_Documentation.pdf
-│   └── Database_Schema.pdf
 │
 ├── demo/
 │   ├── screenshots/
@@ -104,6 +161,7 @@ HouseHunt/
 ├── dev.js
 ├── package.json
 └── README.md
+
 ```
 
 ---
