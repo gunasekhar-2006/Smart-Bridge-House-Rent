@@ -1,180 +1,379 @@
-# HouseHunt - Premium Rental House Management Platform
+# 🏠 HouseHunt – MERN Rental House Management Platform
 
-HouseHunt is a full-stack MERN production-quality rental marketplace application inspired by modern solutions like Airbnb and MagicBricks. It serves as a seamless bridge between property owners (Owners) and tenants (Tenants) to list, search, filter, bookmark, and book residential units with zero broker overhead.
-
----
-
-## 🚀 Premium Features
-
-### 👥 Multi-Role User Hubs
-*   **Tenant Hub Dashboard**: Visual metrics showing saved bookmark lists, bookings timeline, recommended houses, and nearby properties matching user geo-location.
-*   **Landlord Control Dashboard**: Rich analytics tracking active listing counts, pending/accepted requests, and simulated aggregate page view metrics.
-*   **Role-Based Auth Guards**: Direct route blocks checking session variables in both React and Express layers.
-
-### 🏠 Property Ads Management
-*   **Interactive Forms**: Drag-and-drop file inputs on property register with live thumbnail previews rendering prior to submission.
-*   **Coordinates Index Mapping**: Geospatial coordinate points support enabling 10-15km radius circular proximity searching.
-*   **Advanced Filtering**: Multi-criteria search by budget range sliders, furnishing, property type (Villa, Studio, House, Apartment), and bedroom specifications.
-
-### 📅 Booking visits Workflow
-*   **Timeline History logs**: Vertically structured timeline cards tracking inquiries through statuses (Pending, Accepted, Rejected, Completed).
-*   **Agreement Availability Toggle**: Property availability state automatically turns false once booking visits transition to "accepted".
-
-### 💬 Social Integrations
-*   **Clipboard Listing Sharing**: Dynamic click copy links with interactive absolute tooltips.
-*   **Verified tenant reviews**: Star ratings and comment logs on properties (owners blocked from rating their own ads).
+A full-stack **MERN (MongoDB, Express.js, React, Node.js)** web application developed as part of the **SmartBridge Internship Project**. HouseHunt connects property owners and tenants on a single platform where owners can list rental properties and tenants can search, explore, and send rental requests.
 
 ---
 
-## 🛠️ Technology Stack
+## 📌 Project Overview
 
-| Component | Technology | Version | Description |
-| :--- | :--- | :--- | :--- |
-| **Frontend** | React, Vite | 19.x | High-performance Single Page Application base |
-| **Routing** | React Router DOM | 6.x | Client router navigation wrapper |
-| **Styling** | Tailwind CSS | 3.x | Design system tokens framework |
-| **Forms** | React Hook Form | 7.x | Validated forms management |
-| **HTTP client** | Axios | 1.x | Configured API request interceptors |
-| **Backend** | Node.js / Express | 20.x / 4.x | Event-driven web application server |
-| **Database** | MongoDB Atlas | Cloud | Document-based data warehouse |
-| **Files** | Multer | 1.4.x | File streams processor |
+HouseHunt is a rental house management platform designed to simplify the house rental process by connecting **property owners** and **tenants** without intermediaries.
+
+The application provides separate dashboards for owners and tenants, role-based authentication, property management, wishlist functionality, rental requests, and advanced property search.
 
 ---
 
-## 📂 Folder Structure
+# ✨ Features
+
+## 👤 Tenant Features
+
+- User Registration & Login
+- Browse available rental properties
+- Search & filter properties
+- View complete property details
+- Add/Remove Wishlist
+- Send rental request to owner
+- View booking/request history
+- View owner contact information
+- Profile Management
+
+---
+
+## 🏡 Owner Features
+
+- Owner Registration & Login
+- Dedicated Owner Dashboard
+- Add New Property
+- Edit Existing Property
+- Delete Property
+- View All Listed Properties
+- Receive Rental Requests
+- Accept / Reject Requests
+- Manage Property Availability
+- Profile Management
+
+---
+
+## 🔐 Authentication
+
+- JWT Authentication
+- Role-based Access Control
+- Protected Routes
+- Secure Password Storage
+
+---
+
+## 🔎 Property Features
+
+- Property Images
+- Property Details
+- Property Type
+- Bedrooms & Bathrooms
+- Furnishing Status
+- Monthly Rent
+- Property Availability
+- Owner Contact Details
+
+---
+
+# 🛠 Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Frontend | React.js + Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router DOM |
+| Backend | Node.js |
+| Framework | Express.js |
+| Database | MongoDB Atlas |
+| Authentication | JWT |
+| Image Upload | Multer |
+| HTTP Client | Axios |
+
+---
+
+# 📂 Project Structure
 
 ```
-House Hunt/
-├── server/
-│   ├── config/             # Connection configurations (db.js)
-│   ├── controllers/        # Express handlers (auth, property, booking, favorite, review)
-│   ├── middleware/         # Auth verification, Multer uploaders, inputs validator, errors
-│   ├── models/             # Mongoose Schemas (User, House, Booking, Favorite, Review)
-│   ├── routes/             # Router mappings
-│   ├── utils/              # JWT sign tools
-│   ├── uploads/            # Local directory serving uploaded static image assets
-│   ├── .env.example
-│   ├── seed.js             # Seeding database command script
-│   └── server.js           # Server runner main config
+HouseHunt/
 │
-└── client/
-    ├── src/
-    │   ├── components/     # Skeletons, ConfirmDialog modal, Loader overlay
-    │   ├── context/        # Global Auth Context state
-    │   ├── layouts/        # Layout view wrappers (MainLayout)
-    │   ├── pages/          # Dashboards, Home browse feed, Auth cards, details profile
-    │   ├── services/       # Base Axios instance mapping (api.js)
-    │   ├── index.css       # Tailwind directives
-    │   ├── App.jsx         # App router configurations
-    │   └── main.jsx        # App bootstrap wrap
-    ├── tailwind.config.js
-    ├── postcss.config.js
-    ├── .env.example
-    └── package.json
+├── client/
+│
+├── server/
+│
+├── docs/
+│   ├── Project_Report.pdf
+│   ├── Architecture_Diagram.png
+│   ├── API_Documentation.pdf
+│   └── Database_Schema.pdf
+│
+├── demo/
+│   ├── screenshots/
+│   └── videos/
+│
+├── .gitignore
+├── dev.js
+├── package.json
+└── README.md
 ```
 
 ---
 
-## ⚙️ Environment Variables
+# ⚙️ Installation
 
-### Backend Configuration (`server/.env`)
+## Clone Repository
+
+```bash
+git clone https://github.com/gunasekhar-2006/Smart-Bridge-House-Rent.git
+
+cd Smart-Bridge-House-Rent
+```
+
+---
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+or manually
+
+```bash
+cd client
+npm install
+
+cd ../server
+npm install
+```
+
+---
+
+## Configure Environment Variables
+
+### Server
+
+Create
+
+```
+server/.env
+```
+
+Example
+
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/househunt?retryWrites=true&w=majority
-JWT_SECRET=your_super_secure_jwt_secret_key_string
+
+MONGODB_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_secret_key
 ```
 
-### Frontend Configuration (`client/.env`)
+---
+
+### Client
+
+Create
+
+```
+client/.env
+```
+
+Example
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
 ---
 
-## 🔗 REST API Endpoint Reference
+## Seed Database (Optional)
 
-### 🔐 Authentication (`/api/auth`)
-*   `POST /register` - Public - Register new user (Validate inputs)
-*   `POST /login` - Public - Authenticate user credentials, returns session JWT
-*   `GET /profile` - Private - Fetch profile info of logged-in user
-
-### 🏠 Properties (`/api/properties`)
-*   `GET /` - Public - Fetch and filter properties
-*   `GET /:id` - Public - Fetch specific property details and owner specs
-*   `POST /` - Private (Owner only) - Register property listing (accepts up to 5 multi-part image files)
-*   `PUT /:id` - Private (Owner only) - Update property details and append new files
-*   `DELETE /:id` - Private (Owner only) - Remove property listing
-
-### 📅 Bookings (`/api/bookings`)
-*   `POST /` - Private (Tenant only) - Request a property booking
-*   `GET /` - Private (Tenant/Owner) - Tenant fetches their requests; Owner fetches requests for their properties
-*   `PUT /:id` - Private (Owner only) - Update status: `pending`, `accepted`, `rejected`, `completed`
-
-### ❤️ Favorites (`/api/favorites`)
-*   `GET /` - Private (Tenant only) - Fetch tenant's wishlist favorites
-*   `POST /` - Private (Tenant only) - Add house to favorites list
-*   `DELETE /:id` - Private (Tenant only) - Remove house from favorites (where `:id` matches House ID)
-
-### 💬 Reviews (`/api/reviews`)
-*   `POST /` - Private (Tenant only) - Submit review comment and 1-5 star rating
-*   `GET /:houseId` - Public - Fetch all reviews written for a specific property
+```bash
+npm run seed
+```
 
 ---
 
-## 🚀 Setup & Local Execution Guide
+## Run Project
 
-### Prerequisites
-*   Node.js (v18.x or above) installed locally.
-*   A MongoDB Atlas cloud account and connection URI cluster.
+```bash
+npm run dev
+```
 
-### Step 1: Wipe and Seed Database
-Configure the `server/.env` file. Then run:
+or
+
+Backend
+
 ```bash
 cd server
-npm install
-node seed.js
-```
-*Note: This command connects to your database, wipes existing records, and seeds 5 Owners, 15 Tenants, 20 detailed properties across multiple cities, bookmarks, and booking visits in various states.*
 
-### Step 2: Launch Backend Server
-```bash
-# inside server/ folder
 npm run dev
 ```
 
-### Step 3: Compile and Launch React Client
+Frontend
+
 ```bash
 cd client
-npm install
-cp .env.example .env
+
 npm run dev
 ```
-Open your browser to `http://localhost:5173`.
 
 ---
 
-## ☁️ Deployment Specifications
+# 📖 Application Workflow
 
-*   **Database**: Host on MongoDB Atlas Cloud database clusters. Remember to whitelist incoming connections from all IPs (`0.0.0.0/0`).
-*   **Backend Server**: Deploy on Render web service instances (Root directory: `server`, Start command: `node server.js`).
-*   **React Web Client**: Deploy on Vercel or Netlify (Root directory: `client`, Build command: `npm run build`, Output folder: `dist`).
+## Tenant
+
+Register/Login
+
+↓
+
+Browse Properties
+
+↓
+
+View Property Details
+
+↓
+
+Add Wishlist
+
+↓
+
+Send Rental Request
+
+↓
+
+Owner Reviews Request
+
+↓
+
+Booking Status Updated
 
 ---
 
-## 📸 Screenshots Placeholder
-*   **Home Search Feed**: `[Insert screenshot of Hero Banner and Filters]`
-*   **Property Detail Gallery**: `[Insert screenshot of Slider Gallery and Bookings Panel]`
-*   **Owner Analytics dashboard**: `[Insert screenshot of Landlord Analytics Metrics]`
-*   **Tenant Bookings Timeline**: `[Insert screenshot of Bookings history log timeline]`
+## Owner
+
+Register/Login
+
+↓
+
+Add Property
+
+↓
+
+Manage Properties
+
+↓
+
+Receive Rental Requests
+
+↓
+
+Accept / Reject Requests
+
+↓
+
+Manage Availability
 
 ---
 
-## 🔮 Future Improvements Roadmap
-1.  **Mapbox SDK**: Integrate active Mapbox or OpenStreetMap map components to plot coordinates as spatial visual markers dynamically.
-2.  **AWS S3 Storage**: Swap the local Multer uploads storage folders logic with AWS S3 / Cloudinary cloud SDK file systems.
-3.  **Realtime WebSockets Chat**: Add direct message channels linking landlords and tenants within the dashboards.
+# 📑 API Modules
+
+- Authentication
+- Users
+- Properties
+- Rental Requests
+- Wishlist
+- Reviews
 
 ---
 
-## 👥 Contributors & Authors
-*   **Internship Project Team** - Full Stack MERN Developers.
+# 📁 Documentation
+
+Project documentation is available inside:
+
+```
+docs/
+```
+
+Includes:
+
+- Project Report
+- Architecture Diagram
+- API Documentation
+- Database Schema
+
+---
+
+# 🎥 Demo
+
+Project demo resources are available inside:
+
+```
+demo/
+```
+
+Includes:
+
+- Application Screenshots
+- Demo Video
+
+---
+
+# 👥 Team Members
+
+| Name | Role |
+|------|------|
+| **Guna Sekhar** | Backend Development, API Integration, Project Lead |
+| **Ganesh** | Frontend Development |
+| **Venkatesh** | Database Design & MongoDB |
+| **Vamsi** | Project Architecture & Support |
+
+---
+
+# 🚀 Future Enhancements
+
+- Google Maps Integration
+- Email Notifications
+- Chat Between Owner & Tenant
+- Online Rent Payment
+- Admin Dashboard
+- Cloud Image Storage (Cloudinary)
+- Property Location Maps
+- Mobile Responsive Improvements
+- Deployment on Render & Vercel
+
+---
+
+# 📌 Internship Information
+
+**Project Title**
+
+HouseHunt – MERN Rental House Management Platform
+
+**Internship**
+
+SmartBridge Virtual Internship
+
+**Technology**
+
+MERN Stack
+
+---
+
+# 🙏 Acknowledgements
+
+- SmartBridge
+- MongoDB Atlas
+- React
+- Express.js
+- Node.js
+- Tailwind CSS
+- Vite
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, consider giving it a ⭐ on GitHub.
+
+---
+
+## 📧 Contact
+
+**Project Repository**
+
+https://github.com/gunasekhar-2006/Smart-Bridge-House-Rent
+
+---
