@@ -81,7 +81,7 @@ The application provides separate dashboards for owners and tenants, role-based 
 
 ---
 
-# 📂 Project Structure:
+# 📂 Project Structure
 
 ```
 HouseHunt/
